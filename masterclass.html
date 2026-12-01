@@ -9,10 +9,13 @@
 <meta property="og:description" content="The 90-day path from zero to your first real estate commission cheque. On-demand, ₹999, with a free 1:1 career call.">
 <meta name="theme-color" content="#FBF7F1">
 <link rel="icon" href="data:image/webp;base64,UklGRu4CAABXRUJQVlA4IOICAADwEACdASpAAEAAPlEejUSjoaEVDM6IOAUEsgBbgKCq3xR+9+bbb277HphgPQ3U6r+QDsAM4H0X/yPVT/3ZvWy5zocI0uT1XM1Hv3+3n7pnYa8+z2TTu2L5U/MEZD8tYiidDfyINFGD3959YKhBdGJSJpfkaULVzw+G9PDDNb+yQXD7Hw3FRLs7yA2DjitumgAA/v738Yc0CDy91hwpdMUi/23yhhm27TZ1GF5hlUvkMBBOXMxW7oD5xo87hT4VWEvwR80P7KrvTSf52MaSXAebF5F33+sf/YV/7/+Vf8gdhtXdXz+z08qG6/lFrL627pzqRhZXiuqU1iTLb1ICbAaLij87v6zQNVIscIIRcEme4JlpzKv0Vef/UHf+f08gPJo/JAhL42Z7Ziu5t6dZB+/RKqSXk9ZU+HGld//+ymuxlISpmanY2g0zgLV8rJZYT/u//P1f7/92NPltyWerGC6ZiC4I1q+q9Ohv1WpzQsMH+76sxEp2iNsnYN13x1T+RqTQps68k9fiNPr0dCEXX00P9A4ZmJdWrusJTEaoefKlwheRrZ/WRW38vgs2aoTrpeSHMcDQ4EtUdFgb/Kz1o5Telo/ayId2Hqj/fP/EYZ5R0OHFjBA7pU/mv3l9wgv8o/BtgoMuf+jToSqer9s8V8xC7dIzMshhM5VRpJdizXubeAPixR5F9nejr9K8yb0C0U+PM9BmDLNqmbIFeoYqVfZZPLvQTp//n6wP2/H3vik2dD27pCS+Vc3P5oGQX9573DHexi9RWbyUDnds6wI39Oo40PnzyazyEqcz0DUgq3/G2X4BVvxCIIB7Lu+ds2XhnP57Mo/+G3+Ff+Xp/rltNqFIRboh0jAtQJI3jG3oaR12Q7MmNvobG1FrEOE10p5jEa5wxNJHF/G+NLBX2I3mcOZPCX+Z0qhLOANlydLu+odcC7c93hPdPaCU9noUSfweR0Xlivd8RHKPnvOLcSiLjuAAAAA=">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
 /* ===== SETTINGS: edit these ===== */
 window.JC = {
   PRICE: 999,
+  RZP_KEY: "rzp_live_U3xNrLMogstdFw",
+  RZP_AMOUNT: 99900,
   VIDEO_URL: "",          // your 90-second founder video (mp4). Empty hides the video section.
   TEAM: [                 // real Estate Hive closers who started from zero. Replace each [ ] with real details.
     {name:"[First name]", photo:"", before:"[What they did before]", after:"[Closed first deal in week __]", quote:"[One line in their own words]"},
@@ -901,7 +904,7 @@ footer .lk{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-weight:600;
 
 <script>
 (function(){var C=window.JC;
-document.querySelectorAll('[data-pay]').forEach(function(a){a.href=C.PAY_LINK;a.addEventListener('click',function(){if(window.fbq)fbq('track','InitiateCheckout',{value:C.PRICE,currency:'INR'});});});
+document.querySelectorAll('[data-pay]').forEach(function(a){a.href='#';a.addEventListener('click',function(e){e.preventDefault();if(window.fbq)fbq('track','InitiateCheckout',{value:C.PRICE,currency:'INR'});var options={key:C.RZP_KEY,amount:C.RZP_AMOUNT,currency:'INR',name:'JusClosers',description:'Real Estate Closer Masterclass',image:'/jc-favicon.png',handler:function(response){window.location.href='/masterclass-thankyou?razorpay_payment_id='+response.razorpay_payment_id;},prefill:{},theme:{color:'#B8860B'},modal:{ondismiss:function(){}}};var rzp=new Razorpay(options);rzp.open();});});
 document.querySelectorAll('[data-wa]').forEach(function(a){a.href='https://wa.me/'+C.WHATSAPP+'?text='+encodeURIComponent('Hi, I have a question about the Real Estate Closer Masterclass.');a.target='_blank';a.rel='noopener';});
 [['privacy','PRIVACY_URL'],['terms','TERMS_URL'],['refund','REFUND_URL']].forEach(function(p){document.querySelectorAll('[data-'+p[0]+']').forEach(function(a){a.href=C[p[1]];});});
 (function(){var v=document.getElementById('fvid'),ph=document.getElementById('vph');if(C.VIDEO_URL){v.src=C.VIDEO_URL;ph.remove();}else{v.style.display='none';}})();
